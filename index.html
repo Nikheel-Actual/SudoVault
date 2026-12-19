@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SudoVault: separate identities on top of Bitwarden</title>
+  <meta name="description" content="SudoVault organises your Bitwarden vault into personas and splits them across three Bitwarden accounts by risk, so one breach or one leaked email stays where it happened. Free and open source.">
+  <meta name="theme-color" content="#121216">
+  <meta property="og:title" content="SudoVault">
+  <meta property="og:description" content="Separate identities on top of Bitwarden. Personas, one alias per site, and three accounts by risk, so a breach stays contained.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.svg" alt="" width="28" height="28">SudoVault</a>
+    <nav class="nav" aria-label="Main">
+      <details class="nav-menu">
+        <summary>Product<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="nav-drop">
+          <a href="#profiles">Risk profiles</a>
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+        </div>
+      </details>
+      <a href="#security">Security</a>
+      <a href="#compare">Compare</a>
+      <a href="#docs">Docs</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-gh" href="https://github.com/Nikheel-Actual/SudoVault-releases" rel="noopener" aria-label="SudoVault on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+      </a>
+      <a class="btn primary small" href="#install">Install</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================ hero -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Free &amp; open source · For Bitwarden and Vaultwarden</span>
+      <h1>Keep every part of your life <span class="grad">in its own compartment.</span></h1>
+      <p class="lead">SudoVault organises your Bitwarden vault into personas, gives every site its own email alias, and splits your accounts across three Bitwarden accounts by risk. One breach, one leaked email, one linked phone number stays where it happened.</p>
+      <div class="cta">
+        <a class="btn" href="#how">See how it works</a>
+        <a class="btn primary" href="#install">Install on Windows</a>
+      </div>
+      <ul class="facts">
+        <li>Uses Bitwarden's own encryption SDK</li>
+        <li>Master password never leaves your device</li>
+        <li>GPL-3.0</li>
+      </ul>
+    </div>
+
+    <!-- Click zooms in (script.js). Retake with ScreenshotTour in the app repo; see README. -->
+    <a class="hero-shot" href="screenshots/home.png">
+      <img src="screenshots/home.png" width="1920" height="1200" alt="SudoVault's Personas home in the Verified Alias profile: John Smith, Nova Reyes and Alex Hart, each with their own browser, email relay and vault folder, plus favourite accounts Xbox Live, Instagram and Amazon.">
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================ risk profiles -->
+<section class="alt" id="profiles">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Risk profiles</span>
+      <h2>Three Bitwarden accounts, sorted by risk</h2>
+      <p>Each risk profile is its own Bitwarden account, with its own email, master password and personas. If one is ever breached, the other two aren't touched.</p>
+    </div>
+    <div class="tiers">
+      <article class="tier verified">
+        <div class="tier-top">
+          <span class="tier-badge"><span class="dot"></span>Verified</span>
+          <span class="tier-n">01</span>
+        </div>
+        <p class="tier-desc">Accounts in your real name, where you've proven who you are.</p>
+        <ul class="examples"><li>Banking</li><li>School</li><li>Government</li></ul>
+        <p class="risk">Your most sensitive logins live behind their own master password, away from everyday sign-ups.</p>
+      </article>
+      <article class="tier alias">
+        <div class="tier-top">
+          <span class="tier-badge"><span class="dot"></span>Verified Alias</span>
+          <span class="tier-n">02</span>
+        </div>
+        <p class="tier-desc">Alias emails for every site, but your real payment card or phone number is attached.</p>
+        <ul class="examples"><li>Gaming</li><li>Shopping</li><li>Subscriptions</li></ul>
+        <p class="risk">A leaked alias tells a site nothing about your other accounts. Turn it off with one click.</p>
+      </article>
+      <article class="tier pseudonym">
+        <div class="tier-top">
+          <span class="tier-badge"><span class="dot"></span>Pseudonym</span>
+          <span class="tier-n">03</span>
+        </div>
+        <p class="tier-desc">Nothing that leads back to you: throwaway emails, no real payment, no phone.</p>
+        <ul class="examples"><li>Forums</li><li>Social media</li><li>Communities</li></ul>
+        <p class="risk">The audit warns you if any of your real info ever ends up on one of these accounts.</p>
+      </article>
+    </div>
+    <div class="callout">
+      <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.8 8 11 4.6-1.2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <p><strong>Built so the accounts can't be linked through this device.</strong> Each profile gets its own device ID, its own network connection and its own website-icon server. Only the profile on screen syncs. SudoVault refuses to sign the same Bitwarden account into two profiles, or to share one email-relay account between them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ hierarchy -->
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">How it works</span>
+      <h2>Personas, all the way down</h2>
+      <p>Inside each risk profile, everything is organised by who you are on that site, so a link or a breach in one part stays inside it.</p>
+    </div>
+    <ol class="levels">
+      <li class="level">
+        <span class="level-n">01</span>
+        <h3>Persona</h3>
+        <p>Who you present as: an alter ego or a whole area of your life.</p>
+        <div class="eg">John Smith</div>
+      </li>
+      <li class="level">
+        <span class="level-n">02</span>
+        <h3>Profile</h3>
+        <p>The parts of that life, each with its own email relay and browser.</p>
+        <div class="eg">Gaming · Social Media</div>
+      </li>
+      <li class="level">
+        <span class="level-n">03</span>
+        <h3>Account</h3>
+        <p>One site or service, with its own alias email.</p>
+        <div class="eg">Xbox Live · Instagram</div>
+      </li>
+      <li class="level">
+        <span class="level-n">04</span>
+        <h3>Items</h3>
+        <p>Logins, cards, identities and notes, with encrypted attachments.</p>
+        <div class="eg">Login · Recovery codes</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ screens -->
+<section class="alt" id="screens">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>A closer look</h2>
+      <p>John Smith lives in the Verified Alias profile. His Gaming and Social Media profiles each hold their own accounts, and every account signs in with its own alias.</p>
+    </div>
+
+    <div class="showcase">
+      <figure class="show">
+        <figcaption>
+          <span class="show-path">Gaming <span aria-hidden="true">→</span> Xbox Live</span>
+          <h3>Everything for a site, in one place</h3>
+          <p>Pick a profile, then an account: its alias, password, 2FA code and the browser it opens in are all together.</p>
+        </figcaption>
+        <a class="frame" href="screenshots/gaming.png"><img src="screenshots/gaming.png" width="1920" height="1200" loading="lazy" alt="John Smith's persona page: his bio and cover identity (born 1991, lives in Hamilton, Ontario, username pixelfox97) on the left, the Gaming profile with Xbox Live, Steam, Discord and Epic Games, and the Xbox Live login open with its own Addy.io alias, hidden password, authenticator two-step login and a live 2FA code."></a>
+      </figure>
+
+      <figure class="show">
+        <figcaption>
+          <span class="show-path">Social Media <span aria-hidden="true">→</span> Instagram</span>
+          <h3>Same person, different alias</h3>
+          <p>A different profile means a different alias, so a leak from Instagram can't be matched to the Xbox account.</p>
+        </figcaption>
+        <a class="frame" href="screenshots/social.png"><img src="screenshots/social.png" width="1920" height="1200" loading="lazy" alt="The same persona with the Social Media profile selected and the Instagram login open: a different Addy.io alias from Xbox Live, and text-message two-step login marked in amber."></a>
+      </figure>
+
+      <figure class="show">
+        <figcaption>
+          <span class="show-path">Audit</span>
+          <h3>See what links your lives together</h3>
+          <p>Reused passwords, shared aliases, weak passwords, insecure sites and logins the kill switch can't reach, across every persona.</p>
+        </figcaption>
+        <a class="frame" href="screenshots/audit.png"><img src="screenshots/audit.png" width="1920" height="1200" loading="lazy" alt="The Audit tab with one high, one medium and two low findings: Nova Reyes's Reddit and Alex Hart's Etsy share a password, a Deal Forum login has no alias recorded, a Discord password is only 10 characters, and Deal Forum uses http://."></a>
+      </figure>
+
+      <figure class="show">
+        <figcaption>
+          <span class="show-path">Pseudonym <span aria-hidden="true">→</span> Unlock</span>
+          <h3>Each profile unlocks on its own</h3>
+          <p>Switching to Pseudonym asks for that account's master password. Your other profiles stay as they were.</p>
+        </figcaption>
+        <a class="frame" href="screenshots/unlock.png"><img src="screenshots/unlock.png" width="1920" height="1200" loading="lazy" alt="The unlock screen for the Pseudonym profile, a separate Bitwarden account with its own master password."></a>
+      </figure>
+    </div>
+    <p class="fine">Screens shown with made-up example data. Click any screen to zoom in.</p>
+  </div>
+</section>
+
+<!-- ============================================================ features -->
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Features</span>
+      <h2>Everything a compartmentalised life needs</h2>
+      <p>SudoVault sits on top of your existing Bitwarden vault. Everything it saves is a normal Bitwarden item.</p>
+    </div>
+    <div class="ftabs" data-tabs>
+      <div class="ftab-bar" role="tablist" aria-label="Feature groups" aria-orientation="vertical" hidden>
+        <span class="ftab-indicator" aria-hidden="true"></span>
+        <button type="button" role="tab" id="tab-aliases" aria-controls="fg-aliases" aria-selected="true"><span class="t-title">Email aliases</span><span class="t-desc">Every account gets its own address, and any of them can be cut off in one go.</span></button>
+        <button type="button" role="tab" id="tab-separation" aria-controls="fg-separation" aria-selected="false" tabindex="-1"><span class="t-title">Separation</span><span class="t-desc">Keep the parts of your life from touching, in the browser and on file.</span></button>
+        <button type="button" role="tab" id="tab-checks" aria-controls="fg-checks" aria-selected="false" tabindex="-1"><span class="t-title">Checks</span><span class="t-desc">Find what could link your personas, and what has already leaked.</span></button>
+        <button type="button" role="tab" id="tab-everyday" aria-controls="fg-everyday" aria-selected="false" tabindex="-1"><span class="t-title">Everyday</span><span class="t-desc">The password-manager basics, built in and working offline.</span></button>
+      </div>
+    <div class="fgroups">
+      <div class="fgroup" id="fg-aliases" role="tabpanel" aria-labelledby="tab-aliases" tabindex="0">
+        <div class="fgroup-head"><h3>Email aliases</h3><p>Every account gets its own address, and any of them can be cut off in one go.</p></div>
+        <ul class="flist">
+          <li class="feature">
+            <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+            <div><h4>One alias per site</h4><p>From Addy.io, SimpleLogin, DuckDuckGo, Firefox Relay, Fastmail, Forward Email, your own catch-all domain, +addressing or by hand.</p></div>
+          </li>
+          <li class="feature">
+            <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/><path d="M12 2v10"/></svg></div>
+            <div><h4>Kill switch</h4><p>Disable or delete aliases for one login, an account, a profile or a whole persona at once, where your relay has an API.</p></div>
+          </li>
+        </ul>
+      </div>
+      <div class="fgroup" id="fg-separation" role="tabpanel" aria-labelledby="tab-separation" tabindex="0">
+        <div class="fgroup-head"><h3>Separation</h3><p>Keep the parts of your life from touching, in the browser and on file.</p></div>
+        <ul class="flist">
+          <li class="feature">
+            <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+            <div><h4>A browser per persona</h4><p>Open each persona, profile or account in its own browser profile: Brave, Chrome, Edge, Firefox, LibreWolf, Mullvad or Tor Browser.</p></div>
+          </li>
+          <li class="feature">
+            <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+            <div><h4>Real info tracker</h4><p>Record where your real phone, card or address is on file, using hints like "••42", never the full value.</p></div>
+          </li>
+        </ul>
+      </div>
+      <div class="fgroup" id="fg-checks" role="tabpanel" aria-labelledby="tab-checks" tabindex="0">
+        <div class="fgroup-head"><h3>Checks</h3><p>Find what could link your personas, and what has already leaked.</p></div>
+        <ul class="flist">
+          <li class="feature">
+            <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 8.6 8 9.5 4.8-.9 8-5 8-9.5V6z"/><path d="M12 8v4M12 16h.01"/></svg></div>
+            <div><h4>Audit</h4><p>Shared aliases, weak or reused passwords, <code>http://</code> sites, low recovery codes, and real info that links personas together.</p></div>
+          </li>
+          <li class="feature">
+            <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+            <div><h4>Breach checks</h4><p>On demand: breached passwords via Have I Been Pwned (only 5 characters of a hash are sent) and sites offering 2FA you haven't set up.</p></div>
+          </li>
+        </ul>
+      </div>
+      <div class="fgroup" id="fg-everyday" role="tabpanel" aria-labelledby="tab-everyday" tabindex="0">
+        <div class="fgroup-head"><h3>Everyday</h3><p>The password-manager basics, built in and working offline.</p></div>
+        <ul class="flist">
+          <li class="feature">
+            <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></div>
+            <div><h4>Live 2FA codes</h4><p>Authenticator codes for logins that store a 2FA key, next to the password they belong to.</p></div>
+          </li>
+          <li class="feature">
+            <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 15 3 3-3 3"/></svg></div>
+            <div><h4>Generators</h4><p>Passwords, word passphrases and usernames, with an offline strength meter.</p></div>
+          </li>
+          <li class="feature">
+            <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+            <div><h4>Auto-lock</h4><p>After 1 to 60 idle minutes, or when you minimise the window. Locking locks every profile.</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ security -->
+<section class="alt" id="security">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Security</span>
+      <h2>Your vault stays a Bitwarden vault</h2>
+      <p>No new cloud, no new account, no lock-in. SudoVault is a different way to look at the vault you already trust.</p>
+    </div>
+    <div class="split">
+      <ul class="checks">
+        <li><div><strong>Bitwarden's own encryption</strong><span>All vault crypto runs in Bitwarden's open-source Rust SDK, the same one their mobile apps use, on your device.</span></div></li>
+        <li><div><strong>Your master password never leaves the device</strong><span>Only the derived login hash is sent to the server, exactly as Bitwarden's apps do.</span></div></li>
+        <li><div><strong>Nothing decrypted on disk</strong><span>Decrypted data stays in memory and is dropped when you lock. Copied passwords clear from the clipboard after 30 seconds.</span></div></li>
+        <li><div><strong>Bitwarden cloud or self-hosted</strong><span>Works with bitwarden.com, bitwarden.eu, or your own Vaultwarden or Bitwarden server.</span></div></li>
+        <li><div><strong>Code you can check</strong><span>All of SudoVault's code is public on GitHub, and every release links to the exact code it was built from.</span></div></li>
+        <li><div><strong>Signed updates</strong><span>An update installs only if its signature matches the key built into the app, and the download matches its signed checksum.</span></div></li>
+      </ul>
+      <div>
+        <table>
+          <thead><tr><th>In SudoVault</th><th>In your Bitwarden vault</th></tr></thead>
+          <tbody>
+            <tr><td>Persona <em>John Smith</em></td><td>folder <code>SudoPersona/John Smith</code></td></tr>
+            <tr><td>Profile <em>Gaming</em></td><td>folder <code>…/John Smith/Gaming</code></td></tr>
+            <tr><td>Account <em>Xbox Live</em></td><td>folder <code>…/Gaming/Xbox Live</code></td></tr>
+            <tr><td>Login, card, identity, note</td><td>Bitwarden items of those types</td></tr>
+            <tr><td>Settings and relay tokens</td><td>encrypted notes in <code>SudoPersona/Settings</code></td></tr>
+          </tbody>
+        </table>
+        <p class="table-note">Open any Bitwarden app and everything is still there, readable and editable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ comparison
+     Others' features as published on their own sites, checked December 2026. Re-check before
+     each release: plans change. Legend: y = yes, p = partly / with limits, n = no or not offered. -->
+<section id="compare">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Compare</span>
+      <h2>How SudoVault compares</h2>
+      <p>SudoVault isn't a replacement for Bitwarden: it runs on top of it. MySudo and Cloaked take a different route, with their own cloud, phone numbers and cards. Here's what each one does.</p>
+    </div>
+
+    <div class="compare-scroll" tabindex="0" role="region" aria-label="Comparison of SudoVault, Bitwarden, MySudo and Cloaked (scrolls sideways on small screens)">
+      <table class="compare">
+        <caption class="sr-only">Features of SudoVault, Bitwarden, MySudo and Cloaked</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Feature</span></th>
+            <th scope="col" class="us"><img src="logo.svg" alt="" width="18" height="18">SudoVault</th>
+            <th scope="col">Bitwarden</th>
+            <th scope="col">MySudo</th>
+            <th scope="col">Cloaked</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">What it is</th>
+            <td class="us">A persona layer on your Bitwarden vault</td>
+            <td>Password manager</td>
+            <td>Separate identities ("Sudos") in one app</td>
+            <td>Masked identities and data removal</td>
+          </tr>
+          <tr>
+            <th scope="row">Open source</th>
+            <td class="us"><span class="c y">Yes</span>GPL-3.0</td>
+            <td><span class="c y">Yes</span></td>
+            <td><span class="c n">No</span></td>
+            <td><span class="c n">No</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Cost</th>
+            <td class="us"><span class="c y">Free</span>Bitwarden's free plan is enough</td>
+            <td><span class="c y">Free plan</span>Premium is US$19.80 a year</td>
+            <td><span class="c p">Paid plans</span>SudoGo, SudoPro, SudoMax</td>
+            <td><span class="c p">Subscription</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Where your data lives</th>
+            <td class="us"><span class="c y">Your choice</span>Your Bitwarden account, or your own Vaultwarden server</td>
+            <td><span class="c y">Your choice</span>Bitwarden's cloud (US or EU) or self-hosted</td>
+            <td><span class="c p">Their cloud</span></td>
+            <td><span class="c p">Their cloud</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Separate identities</th>
+            <td class="us"><span class="c y">Yes</span>Personas, profiles and accounts, split across three Bitwarden accounts by risk</td>
+            <td><span class="c p">Partly</span>Folders, and switching between separate accounts</td>
+            <td><span class="c y">Yes</span>3 to 9 Sudos, depending on plan</td>
+            <td><span class="c y">Yes</span>An identity per site</td>
+          </tr>
+          <tr>
+            <th scope="row">Email aliases</th>
+            <td class="us"><span class="c y">One per site</span>From your own relay: Addy.io, SimpleLogin, DuckDuckGo, Firefox Relay, Fastmail, Forward Email or your domain</td>
+            <td><span class="c y">Yes</span>The generator connects to the same relays</td>
+            <td><span class="c y">Yes</span>An address per Sudo</td>
+            <td><span class="c y">Yes</span>Built in, unlimited on paid plans</td>
+          </tr>
+          <tr>
+            <th scope="row">Turn aliases off in bulk</th>
+            <td class="us"><span class="c y">Yes</span>Kill switch or Burn for a login, account, profile or whole persona</td>
+            <td><span class="c n">No</span>One at a time, at the relay</td>
+            <td><span class="c u" title="Not offered, or not listed on their website">Not listed</span></td>
+            <td><span class="c u" title="Not offered, or not listed on their website">Not listed</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Phone numbers</th>
+            <td class="us"><span class="c n">No</span>Records which number each account has</td>
+            <td><span class="c n">No</span></td>
+            <td><span class="c y">Yes</span>On paid plans; US, Canada and UK</td>
+            <td><span class="c y">Yes</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Virtual payment cards</th>
+            <td class="us"><span class="c n">No</span>Records which card each account has</td>
+            <td><span class="c n">No</span></td>
+            <td><span class="c p">US only</span></td>
+            <td><span class="c p">Invite only</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Passwords and 2FA codes</th>
+            <td class="us"><span class="c y">Yes</span>Your Bitwarden vault, with live 2FA codes</td>
+            <td><span class="c y">Yes</span></td>
+            <td><span class="c u" title="Not offered, or not listed on their website">Not listed</span></td>
+            <td><span class="c y">Yes</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Consistent cover details</th>
+            <td class="us"><span class="c y">Yes</span>Name, birthday, city and username style per persona, checked by the audit</td>
+            <td><span class="c n">No</span></td>
+            <td><span class="c u" title="Not offered, or not listed on their website">Not listed</span></td>
+            <td><span class="c u" title="Not offered, or not listed on their website">Not listed</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Finds what links identities</th>
+            <td class="us"><span class="c y">Yes</span>Audit for shared aliases, passwords, relays, real info and cover details</td>
+            <td><span class="c p">Partly</span>Reused, weak and exposed passwords (Premium reports)</td>
+            <td><span class="c u" title="Not offered, or not listed on their website">Not listed</span></td>
+            <td><span class="c u" title="Not offered, or not listed on their website">Not listed</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Spots a site that leaked your alias</th>
+            <td class="us"><span class="c y">Yes</span>Flags mail from senders other than the site</td>
+            <td><span class="c n">No</span></td>
+            <td><span class="c u" title="Not offered, or not listed on their website">Not listed</span></td>
+            <td><span class="c u" title="Not offered, or not listed on their website">Not listed</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Platforms</th>
+            <td class="us">Windows installer. Linux and Android built from source. iOS in progress.</td>
+            <td>Every desktop, phone and browser</td>
+            <td>iPhone and Android, with desktop apps</td>
+            <td>iPhone, Android, web and browser extensions</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="compare-notes">
+      <p><strong>Where the others are stronger.</strong> MySudo and Cloaked give you working phone numbers, and payment cards in the US, which SudoVault doesn't. Cloaked also removes you from data brokers for you; SudoVault gives you a checklist to do it yourself. Bitwarden runs everywhere and has polished autofill. SudoVault keeps all of it working, so use the official apps alongside.</p>
+      <ul class="fine compare-fine">
+        <li>Other apps' details are from their own websites, December 2026. Plans change, so check before you choose.</li>
+        <li>Bitwarden, MySudo and Cloaked are trademarks of their owners. SudoVault isn't affiliated with any of them.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ docs
+     Written from the app's README. Each topic is a tab panel; #doc-<topic> links open it. -->
+<section id="docs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Docs</span>
+      <h2>Docs</h2>
+      <p>How to set up and use SudoVault, from the first sign-in to updates.</p>
+    </div>
+
+    <div class="docs" data-tabs="hash">
+      <nav class="doc-nav" role="tablist" aria-label="Docs topics" aria-orientation="vertical" hidden>
+        <span class="doc-indicator ftab-indicator" aria-hidden="true"></span>
+        <span class="doc-nav-label">Getting started</span>
+        <button type="button" role="tab" id="tab-doc-signin" aria-controls="doc-signin" aria-selected="true">Sign in</button>
+        <button type="button" role="tab" id="tab-doc-profiles" aria-controls="doc-profiles" aria-selected="false" tabindex="-1">Risk profiles</button>
+        <button type="button" role="tab" id="tab-doc-personas" aria-controls="doc-personas" aria-selected="false" tabindex="-1">Personas and profiles</button>
+        <button type="button" role="tab" id="tab-doc-import" aria-controls="doc-import" aria-selected="false" tabindex="-1">Import from Bitwarden</button>
+        <span class="doc-nav-label">Aliases</span>
+        <button type="button" role="tab" id="tab-doc-relays" aria-controls="doc-relays" aria-selected="false" tabindex="-1">Email relays</button>
+        <button type="button" role="tab" id="tab-doc-identity" aria-controls="doc-identity" aria-selected="false" tabindex="-1">New identity at sign-up</button>
+        <button type="button" role="tab" id="tab-doc-leaks" aria-controls="doc-leaks" aria-selected="false" tabindex="-1">Leak detection</button>
+        <span class="doc-nav-label">Housekeeping</span>
+        <button type="button" role="tab" id="tab-doc-delete" aria-controls="doc-delete" aria-selected="false" tabindex="-1">Delete an account at a site</button>
+        <button type="button" role="tab" id="tab-doc-export" aria-controls="doc-export" aria-selected="false" tabindex="-1">Export a persona</button>
+        <button type="button" role="tab" id="tab-doc-updates" aria-controls="doc-updates" aria-selected="false" tabindex="-1">Updates</button>
+        <button type="button" role="tab" id="tab-doc-limits" aria-controls="doc-limits" aria-selected="false" tabindex="-1">Known limits</button>
+      </nav>
+
+      <div class="doc-panels">
+        <article class="doc" id="doc-signin" role="tabpanel" aria-labelledby="tab-doc-signin" tabindex="0">
+          <h3>Sign in</h3>
+          <p class="doc-lead">SudoVault signs in to an existing Bitwarden account. Nothing new is created on any server.</p>
+          <ol class="doc-steps">
+            <li>Choose <strong>Bitwarden cloud</strong> (US or EU) or <strong>Self-Hosted Server</strong>, and enter your Vaultwarden or Bitwarden server's address. A self-hosted server needs no bitwarden.com account.</li>
+            <li>Enter your email and master password. If Bitwarden asks, enter the two-step code (authenticator, email or YubiKey OTP) or the new-device code.</li>
+            <li>Or choose <strong>Sign In with an API Key</strong> and use your account's personal API key.</li>
+          </ol>
+          <p>Your master password never leaves the device. Only the login hash that Bitwarden's SDK derives from it is sent.</p>
+          <div class="doc-note"><strong>Password works on the web but not here?</strong> Check the email is exactly your account's. Bitwarden treats <code>@proton.me</code> and <code>@protonmail.com</code> as different addresses.</div>
+        </article>
+
+        <article class="doc" id="doc-profiles" role="tabpanel" aria-labelledby="tab-doc-profiles" tabindex="0" hidden>
+          <h3>Risk profiles</h3>
+          <p class="doc-lead">Three Bitwarden accounts, so a breach of one doesn't reach the others.</p>
+          <ul class="doc-list">
+            <li><strong>Verified:</strong> accounts in your real name, such as banking, school and government.</li>
+            <li><strong>Verified Alias:</strong> alias emails, but your real payment card or phone, such as gaming and shopping.</li>
+            <li><strong>Pseudonym:</strong> nothing that leads back to you, such as forums and social media.</li>
+          </ul>
+          <p>Switch between them at the top of the window. Each has its own sign-in, master password, device ID, network connection, website-icon server and personas, and only the profile on screen syncs. Locking locks all of them.</p>
+          <p>The audit flags real info in the Pseudonym profile, and any relay account (the same API token or catch-all domain) used by two profiles. SudoVault refuses to add one twice.</p>
+          <div class="doc-note">You can start with one profile and add the others later. A vault from an older SudoVault version becomes <strong>Verified Alias</strong>.</div>
+        </article>
+
+        <article class="doc" id="doc-personas" role="tabpanel" aria-labelledby="tab-doc-personas" tabindex="0" hidden>
+          <h3>Personas and profiles</h3>
+          <p class="doc-lead">Personas → Profiles → Accounts → Items.</p>
+          <ul class="doc-list">
+            <li>A <strong>persona</strong> is who you present as: an alter ego, or a whole area of your life.</li>
+            <li>A <strong>profile</strong> is one part of that life, such as Gaming or Financial, so a breach or a link in one stays inside it.</li>
+            <li>An <strong>account</strong> is one site, such as Xbox or Discord.</li>
+            <li><strong>Items</strong> are logins, cards, identities and notes. Each can carry encrypted file attachments, such as recovery codes, receipts or booking PDFs.</li>
+          </ul>
+          <p>Personas and profiles share one creator: built-in starting points, SudoVault's icons, an emoji or initials, a colour and an optional master-password re-prompt. Drag to reorder any of them, and move a profile to another persona along with its accounts and items.</p>
+          <p>Star an item to pin it to Favorites on Home. It's Bitwarden's own favorite flag, so the star shows in every Bitwarden app. Moving an item to the trash offers <strong>Undo</strong>.</p>
+        </article>
+
+        <article class="doc" id="doc-import" role="tabpanel" aria-labelledby="tab-doc-import" tabindex="0" hidden>
+          <h3>Import from Bitwarden</h3>
+          <p class="doc-lead">Bring in logins SudoVault doesn't manage yet, one folder at a time.</p>
+          <ul class="doc-list">
+            <li>Each folder becomes a profile in a persona: a folder <code>Gaming/Consoles</code> becomes <em>Gaming › Consoles</em>. Type an existing persona's name to add to it.</li>
+            <li>Each website in the folder becomes an account. Sign-in subdomains such as <code>account.xbox.com</code> join <code>xbox.com</code>.</li>
+            <li>Cards and notes join the account they name.</li>
+          </ul>
+          <p>Items move into SudoVault's folders and stay readable in every Bitwarden app.</p>
+          <div class="doc-note">Passkey and Organization items are only moved, never re-encrypted.</div>
+        </article>
+
+        <article class="doc" id="doc-relays" role="tabpanel" aria-labelledby="tab-doc-relays" tabindex="0" hidden>
+          <h3>Email relays</h3>
+          <p class="doc-lead">One alias per site, from the relay of your choice.</p>
+          <p>Set a relay per persona, profile or account. Hosted or self-hosted: Addy.io, SimpleLogin, DuckDuckGo, Firefox Relay, Fastmail, Forward Email, a catch-all domain on your own mail server, +subaddressing, or by hand. Relay settings and API tokens are saved as encrypted notes in your vault, so they sync to your other devices.</p>
+          <h4>Kill switch</h4>
+          <p>Disable or delete aliases for one login, an account, a profile or a whole persona at once, where the relay has an API.</p>
+          <h4>Alias status</h4>
+          <p>Every 6 hours while a profile is open and on screen, SudoVault asks Addy.io and SimpleLogin for each alias's real state. Aliases turned off or deleted on the relay's own website show up in the Audit. <strong>Update Vault to Match</strong> records the relay's status. Turn the check off, or run it now, in the Audit tab.</p>
+        </article>
+
+        <article class="doc" id="doc-identity" role="tabpanel" aria-labelledby="tab-doc-identity" tabindex="0" hidden>
+          <h3>New identity at sign-up</h3>
+          <p class="doc-lead">Make the alias where you sign up, so you never fall back to your real email.</p>
+          <ol class="doc-steps">
+            <li>Open <strong>New Identity</strong> on the Personas page, or press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>M</kbd> from anywhere on Windows.</li>
+            <li>Confirm the site. It's filled in from the clipboard if you copied its address.</li>
+            <li>Choose a persona › profile.</li>
+          </ol>
+          <p>SudoVault makes an alias with that profile's relay, generates a password and saves the login in the site's account, creating the account if needed. The alias is copied, ready to paste.</p>
+          <div class="doc-note"><strong>On Android</strong>, choose SudoVault as the autofill service. Sign-in and sign-up forms then offer SudoVault, which unlocks if needed and fills a saved login, or makes a new alias and password and fills them in.</div>
+        </article>
+
+        <article class="doc" id="doc-leaks" role="tabpanel" aria-labelledby="tab-doc-leaks" tabindex="0" hidden>
+          <h3>Leak detection</h3>
+          <p class="doc-lead">Each alias belongs to one site, so mail to it from anyone else means that site leaked, sold or lost your address.</p>
+          <p>The alias status check also asks who has mailed each alias. The Audit tab and the login itself show, for example, <em>Discord's alias got mail from 3 unknown senders</em>. Mail from the site's own domains is expected, and so is mail from anyone you've written to from the alias.</p>
+          <ul class="doc-list">
+            <li><strong>Kill &amp; Replace</strong> makes a new alias, puts it on the login, deactivates the leaked one (Undo brings it back) and copies the new address. The login then reminds you to change your email at the site.</li>
+            <li><strong>Not a Leak</strong> stops flagging a sender for that login.</li>
+          </ul>
+          <div class="doc-note">SimpleLogin shows every sender. Addy.io's API doesn't list senders, so SudoVault only sees senders of mail that bounced or was quarantined there, and some leaks can be missed.</div>
+        </article>
+
+        <article class="doc" id="doc-delete" role="tabpanel" aria-labelledby="tab-doc-delete" tabindex="0" hidden>
+          <h3>Delete an account at a site</h3>
+          <p class="doc-lead">The kill switch stops the mail, but the account still exists. Close it too.</p>
+          <ol class="doc-steps">
+            <li>In a login's <strong>⋯</strong> menu, choose <strong>Delete Account at Site</strong>. It links the site's deletion page from <a href="https://justdeleteme.xyz" rel="noopener">JustDeleteMe</a>'s directory, which is built into the app, so nothing is looked up online.</li>
+            <li>It shows how hard deletion is there and, for sites that delete by email, the address and a message to copy. The page opens in the persona's own browser.</li>
+            <li>Mark the request <strong>Requested</strong>, then choose <strong>Confirm Account Deleted</strong> once the site says it's gone. The date is recorded on the login and it moves to the trash.</li>
+          </ol>
+          <p>The audit flags requests still unconfirmed after 30 days, and logins whose alias was deleted while the account lives on.</p>
+        </article>
+
+        <article class="doc" id="doc-export" role="tabpanel" aria-labelledby="tab-doc-export" tabindex="0" hidden>
+          <h3>Export a persona</h3>
+          <p class="doc-lead">A Markdown summary of one persona, to save or copy for review or handover.</p>
+          <p>It lists the persona's profiles, accounts and logins (site, alias, alias status, relay and 2FA method) and the real info linked to it. Usernames, bios and real info are optional.</p>
+          <div class="doc-note">An export never contains passwords, 2FA keys, card numbers, recovery codes or notes.</div>
+        </article>
+
+        <article class="doc" id="doc-updates" role="tabpanel" aria-labelledby="tab-doc-updates" tabindex="0" hidden>
+          <h3>Updates</h3>
+          <p class="doc-lead">Go to <strong>Settings → About → Update App</strong>. A banner on the sign-in screens also tells you when a newer version exists.</p>
+          <table class="doc-table">
+            <thead><tr><th>Platform</th><th>What happens</th></tr></thead>
+            <tbody>
+              <tr><td>Windows</td><td>The app closes, upgrades quietly with no admin prompt, and the new version starts.</td></tr>
+              <tr><td>Linux</td><td>The system package installer opens and asks for your password.</td></tr>
+              <tr><td>Android</td><td>Android asks "Update this app?", as it does for any app from outside the Play Store.</td></tr>
+            </tbody>
+          </table>
+          <p>Nothing installs unless the update's signature matches the key built into the app and the download matches its signed checksum.</p>
+          <p>You can also download the newest <code>SudoVault.msi</code> and run it over the old version. Your settings are kept.</p>
+        </article>
+
+        <article class="doc" id="doc-limits" role="tabpanel" aria-labelledby="tab-doc-limits" tabindex="0" hidden>
+          <h3>Known limits</h3>
+          <p class="doc-lead">What SudoVault doesn't do yet.</p>
+          <ul class="doc-list">
+            <li><strong>Passkeys:</strong> items holding passkeys are never rewritten, because SudoVault can't round-trip them yet.</li>
+            <li><strong>Organizations:</strong> items in Bitwarden Organizations aren't shown or changed. SudoVault works with your personal vault.</li>
+            <li><strong>Attachments:</strong> on bitwarden.com, file attachments need Bitwarden Premium. Vaultwarden allows them without it.</li>
+            <li><strong>iOS:</strong> in progress, and not built yet.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ faq -->
+<section class="alt" id="faq">
+  <div class="wrap faq-layout">
+    <div class="section-head">
+      <span class="kicker">FAQ</span>
+      <h2>Questions</h2>
+      <p>Something not covered here? <a href="https://github.com/Nikheel-Actual/SudoVault-releases/issues" rel="noopener">Open an issue on GitHub</a>.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Do I need three Bitwarden accounts?</summary>
+        <p>To get the separation, yes: each risk profile uses its own Bitwarden account, with its own email address and master password. Free accounts work. You can start with one profile and add the others when you're ready.</p>
+      </details>
+      <details>
+        <summary>Can I still use the official Bitwarden apps?</summary>
+        <p>Yes. Everything SudoVault saves is a normal Bitwarden item in folders, so the browser extension, mobile apps and web vault keep working, including autofill.</p>
+      </details>
+      <details>
+        <summary>Does it work with a self-hosted server?</summary>
+        <p>Yes. Choose Self-Hosted Server when you sign in and enter your Vaultwarden or Bitwarden server's address. No bitwarden.com account is needed.</p>
+      </details>
+      <details>
+        <summary>Do file attachments need Bitwarden Premium?</summary>
+        <p>On bitwarden.com, yes: attachments are a Premium feature. Vaultwarden allows them without it.</p>
+      </details>
+      <details>
+        <summary>My password works on the web but not in SudoVault</summary>
+        <p>Check the email is exactly your account's: Bitwarden treats <code>@proton.me</code> and <code>@protonmail.com</code> as different addresses. Or choose Sign In with an API Key on the sign-in screen.</p>
+      </details>
+      <details>
+        <summary>Is SudoVault made by Bitwarden?</summary>
+        <p>No. SudoVault is an independent, open-source project and isn't affiliated with Bitwarden, Inc. It uses Bitwarden's SDK under its GPL-3.0 license.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ closing call to action -->
+<section class="closing">
+  <div class="wrap">
+    <div class="closing-panel">
+      <img src="logo.svg" alt="" width="48" height="48">
+      <h2>Give every part of your life its own vault.</h2>
+      <p>Free, open source, and built on the Bitwarden vault you already have.</p>
+      <div class="cta">
+        <a class="btn primary" href="#install">Install on Windows</a>
+        <a class="btn" href="https://github.com/Nikheel-Actual/SudoVault-releases" rel="noopener">View the source</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ install
+     Hidden until an Install button is clicked (script.js), then opens here under the closing panel. -->
+<section class="alt" id="install">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Install</span>
+      <h2>Install on Windows</h2>
+      <p>One download, nothing else to install. SudoVault installs for your user only, with no admin prompt.</p>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-n">1</span>
+        <h3>Download the installer</h3>
+        <p><a href="https://github.com/Nikheel-Actual/SudoVault-releases/releases/latest/download/SudoVault.msi" rel="noopener"><strong>Download SudoVault.msi</strong></a> (about 110 MB). It always gets the newest version.</p>
+      </li>
+      <li class="step">
+        <span class="step-n">2</span>
+        <h3>Run it</h3>
+        <p>Double-click <code>SudoVault.msi</code>. If Windows shows <strong>"Windows protected your PC"</strong>, click <strong>More info → Run anyway</strong>.</p>
+      </li>
+      <li class="step">
+        <span class="step-n">3</span>
+        <h3>Sign in</h3>
+        <p>Open <strong>SudoVault</strong> from the Start menu and sign in with your Bitwarden account.</p>
+      </li>
+    </ol>
+    <div class="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+      <p>After that, SudoVault checks for new versions itself and offers <strong>Update App</strong> in Settings. Linux and Android build from the same code; iOS is in progress.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">
+      <a class="brand" href="#top"><img src="logo.svg" alt="" width="24" height="24">SudoVault</a>
+      <p>Separate identities on top of Bitwarden.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <div>
+        <h4>Product</h4>
+        <a href="#profiles">Risk profiles</a>
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#security">Security</a>
+        <a href="#compare">Compare</a>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <a href="#install">Install</a>
+        <a href="#docs">Docs</a>
+        <a href="https://github.com/Nikheel-Actual/SudoVault-releases" rel="noopener">GitHub</a>
+        <a href="https://github.com/Nikheel-Actual/SudoVault-releases/issues" rel="noopener">Report an issue</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </nav>
+    <p class="footer-legal">Free software under GPL-3.0. Not affiliated with Bitwarden, Inc.</p>
+  </div>
+</footer>
+
+</body>
+</html>
